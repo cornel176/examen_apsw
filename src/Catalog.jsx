@@ -5,7 +5,7 @@ import ServiceCard from './ServiceCard'
 
 const categories = [...new Set(services.map(item => item.category))]
 
-export default function Catalog() {
+export default function Catalog({ favorites, onToggle }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const filtered = services.filter(item =>
@@ -13,11 +13,11 @@ export default function Catalog() {
     (!category || category === item.category)
   )
 
- // EROAREA 2: se reseta doar textul, nu și categoria
-function reset() {
-  setQuery('')
-  setCategory('')
-} 
+  // EROAREA 2: se reseta doar textul, nu și categoria
+  function reset() {
+    setQuery('')
+    setCategory('')
+  }
 
   return <>
     <section className="hero">
@@ -38,7 +38,14 @@ function reset() {
     <h2>Rezultate ({filtered.length})</h2>
     {!filtered.length && <p>Niciun serviciu găsit. Încearcă alți termeni.</p>}
     <div className="grid">
-      {filtered.map(item => <ServiceCard key={item.id} service={item} />)}
+      {/* FAVORITE: buton de adăugare / eliminare */}
+      {filtered.map(item => (
+        <ServiceCard key={item.id} service={item}>
+          <button onClick={() => onToggle(item.id)}>
+            {favorites.includes(item.id) ? 'Elimină din favorite' : 'Adaugă la favorite'}
+          </button>
+        </ServiceCard>
+      ))}
     </div>
   </>
 }
