@@ -23,7 +23,8 @@ export default function App() {
         <Link className="brand" to="/"><Landmark size={32}/>Civic</Link>
         <nav>
           <NavLink to="/" end>Servicii</NavLink>
-         <NavLink to="/ghid">Ghid</NavLink>
+{/* EROAREA 1: linkul ducea la /ajutor în loc de /ghid */}
+<NavLink to="/ghid">Ghid</NavLink>
         </nav>
       </div>
     </header>

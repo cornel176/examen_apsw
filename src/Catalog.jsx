@@ -13,9 +13,11 @@ export default function Catalog() {
     (!category || category === item.category)
   )
 
-  function reset() {
-    setQuery('')
-  }
+ // EROAREA 2: se reseta doar textul, nu și categoria
+function reset() {
+  setQuery('')
+  setCategory('')
+} 
 
   return <>
     <section className="hero">
